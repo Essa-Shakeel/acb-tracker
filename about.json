@@ -1,0 +1,12 @@
+{
+  "features": [
+    "Pooled average ACB per security, with a running table after every transaction",
+    "Handles buys, sells, return of capital, reinvested distributions and phantom capital gains distributions",
+    "Return of capital above the ACB becomes a capital gain and resets the ACB to zero",
+    "Flags superficial losses (30 days before or after, still held after 30 days) and adds the denied loss to the ACB",
+    "Gains, losses and taxable amount by tax year with an editable inclusion rate",
+    "Imports transactions from a CSV file or pasted text and exports the full ledger"
+  ],
+  "how": "A buy adds `units x price + fees` to the ACB. A sale removes `ACB x units sold / units held` and the gain is `proceeds - fees - ACB removed`. A superficial loss is denied by `loss x min(sold, bought, still held) / sold` and added back to the ACB.",
+  "topics": ["acb", "capital-gains", "canadian-taxes", "investing", "superficial-loss"]
+}

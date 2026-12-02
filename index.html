@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" style="--accent:#7c3aed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACB Tracker (Canada) · Free Open-Source Calculator</title>
+<meta name="description" content="Adjusted cost base and capital gains for Canadian investors, transaction by transaction.">
+<meta property="og:title" content="ACB Tracker (Canada)">
+<meta property="og:description" content="Adjusted cost base and capital gains for Canadian investors, transaction by transaction.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/acb-tracker/">
+<meta property="og:image" content="https://essa-shakeel.github.io/acb-tracker/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/acb-tracker/assets/og.png">
+<meta name="theme-color" content="#7c3aed">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#41 · Investing</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/acb-tracker">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>ACB Tracker (Canada)</h1>
+    <p class="lead">Adjusted cost base and capital gains for Canadian investors, transaction by transaction.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <p class="muted">Types: buy, sell, roc (return of capital), drip (reinvested distribution) and cgd (phantom capital gains distribution). Buy, sell and drip use units and price. Roc and cgd use the total dollar amount. Everything stays in this browser.</p>
+      <div id="txs"></div>
+      <label class="field"><span>Capital gains inclusion rate (%)</span><input type="number" name="inclusion" value="50" min="0" max="100" step="any"><small>Editable. Verify the rate for the tax year.</small></label>
+      <details>
+        <summary>Import transactions from CSV</summary>
+        <p class="muted">Header row with date (YYYY-MM-DD), security, type, units, price, fees, amount. Importing replaces the table.</p>
+        <textarea id="paste" rows="6" aria-label="Paste CSV" placeholder="date,security,type,units,price,fees,amount&#10;2024-03-04,XEQT,buy,150,27.40,0,"></textarea>
+        <div class="actions"><input type="file" id="file" accept=".csv,text/csv" aria-label="CSV file"><button type="button" id="apply" class="ghost small">Apply pasted CSV</button></div>
+      </details>
+      <div class="actions">
+        <button type="button" id="example" class="ghost">Load example</button>
+        <button type="button" id="clear" class="ghost">Clear</button>
+        <button type="button" id="export" class="ghost">Export CSV</button>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div id="warn"></div>
+      <h3>Gains by tax year</h3>
+      <div id="years"></div>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Bar chart of net capital gain by tax year"></canvas></div>
+      <h3>Current holdings</h3>
+      <div id="pos"></div>
+      <h3>Running ACB</h3>
+      <div id="ledger"></div>
+      <h3>What to do next</h3>
+      <p class="note" id="next"></p>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p><strong>Pooled average cost.</strong> Identical units of one security share one adjusted cost base. A buy or a reinvested distribution adds <code>units x price + fees</code>. A sale removes <code>ACB x units sold / units held</code>, and the gain is <code>proceeds - fees - ACB removed</code>.</p>
+    <p><strong>Return of capital</strong> reduces the ACB. If it takes the ACB below zero, the excess is a capital gain and the ACB is reset to zero. A <strong>phantom capital gains distribution</strong> adds to the ACB without adding units.</p>
+    <p><strong>Superficial losses.</strong> A loss on a sale is flagged when identical units were bought in the 30 days before or after the sale and are still held 30 days after it. The denied part is <code>loss x min(units sold, units bought, units still held) / units sold</code>. It is added to the ACB of the pool, so the repurchased units carry it.</p>
+    <p><strong>Tax year.</strong> Gains and allowed losses are netted by calendar year of the sale, then multiplied by the inclusion rate (default 50%) to get the taxable amount.</p>
+    <p>Distributions reported on your T3 slip (including the capital gains distribution itself) are taxed separately and are not part of the gains table. Limits: one currency (enter CAD values), no foreign exchange, no registered accounts (gains inside an RRSP or TFSA are not taxed), no affiliated-person rules, no carry-forward of losses. Figures are editable; verify them for the current year.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/acb-tracker">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

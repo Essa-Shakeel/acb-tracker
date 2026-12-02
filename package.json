@@ -1,0 +1,14 @@
+{
+  "name": "acb-tracker",
+  "version": "1.0.0",
+  "description": "Adjusted cost base and capital gains for Canadian investors, transaction by transaction.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/acb-tracker/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
